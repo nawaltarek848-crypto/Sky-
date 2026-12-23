@@ -1,49 +1,199 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sky</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a0710;color:#fff;font-family:sans-serif;text-align:center}
-.box{background:#2d0d1b;padding:28px;border-radius:20px;width:90%;max-width:380px}
-input,button{width:100%;padding:12px;margin-top:12px;border-radius:10px;border:0;font-size:16px}
-button{background:#9e1b32;color:#fff;font-weight:bold}
-.hide{display:none}
-.heart{font-size:54px;color:#ff4d6d;margin:10px 0}
-.star{font-size:28px;cursor:pointer;color:#666}
-.on{color:#ffd166}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سمانا</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #0b0720 0%, #24144c 55%, #4d2658 100%);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .moon { font-size: 64px; filter: drop-shadow(0 0 18px rgba(255, 210, 90, 0.55)); }
+    h2 { font-weight: 700; line-height: 1.5; }
+    input {
+      width: 100%;
+      max-width: 260px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      text-align: center;
+      font-size: 18px;
+      outline: none;
+      background: #fff;
+      color: #1b1230;
+    }
+    button {
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: none;
+      background: #f0be4d;
+      color: #1b1230;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .error { color: #ff9aa2; font-size: 14px; min-height: 20px; }
+    .hidden { display: none; }
+    .stars-box { position: relative; width: 280px; height: 250px; }
+    .heart-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .stars-box.all-glow .heart-svg { opacity: 1; }
+    .star-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      padding: 4px;
+      font-size: 30px;
+      color: rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, color 0.25s ease, filter 0.25s ease;
+      z-index: 2;
+    }
+    .star-btn.lit {
+      color: #ffd15c;
+      filter: drop-shadow(0 0 10px rgba(255, 209, 92, 0.9));
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+    .stars-box.all-glow .star-btn {
+      color: #fff3b0;
+      filter: drop-shadow(0 0 22px rgba(255, 235, 140, 1));
+      animation: pulseHeart 1s ease-in-out infinite alternate;
+    }
+    @keyframes pulseHeart {
+      0% { transform: translate(-50%, -50%) scale(1.12); }
+      100% { transform: translate(-50%, -50%) scale(1.34); }
+    }
+    .message { min-height: 64px; font-size: 19px; line-height: 1.6; padding: 0 8px; }
+    .finale-title { font-size: 25px; font-weight: 800; line-height: 1.5; }
+    .finale-sub { font-size: 18px; margin-top: 4px; }
+    .choices { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+    .final-heart { font-size: 26px; font-weight: 800; color: #ffd15c; }
+  </style>
 </head>
 <body>
-<div class="box" id="lock">
-<h2>حمودي</h2>
-<input id="p" type="password" inputmode="numeric" placeholder="الباسورد">
-<button onclick="go()">دخول</button>
-<p id="err"></p>
-</div>
-<div class="box hide" id="app">
-<div class="heart" id="h">♡</div>
-<div id="stars"></div>
-<p id="txt">اختار من 10</p>
-<div id="end" class="hide"><h3>بحبك ❤️</h3></div>
-</div>
-<script>
-function go(){
-  if(p.value.trim()==="262025"){lock.classList.add("hide");app.classList.remove("hide");}
-  else err.textContent="غلط";
-}
-for(let i=1;i<=10;i++){
-  let s=document.createElement("span");
-  s.textContent="★";s.className="star";
-  s.onclick=()=>{
-    [...stars.children].forEach((x,idx)=>x.classList.toggle("on",idx<i));
-    h.textContent="♥";
-    txt.textContent=i+" / 10";
-    if(i===10)end.classList.remove("hide");
-  };
-  stars.appendChild(s);
-}
-</script>
+  <section id="lockScreen" class="card">
+    <h2>في سما معمولة<br>لينا إحنا الاتنين</h2>
+    <div class="moon">🌙</div>
+    <input id="passInput" type="text" placeholder="الباسورد" />
+    <button id="unlockBtn" type="button">افتح السما</button>
+    <div id="errorMsg" class="error"></div>
+  </section>
+
+  <section id="skyScreen" class="card hidden">
+    <h2>نوّر نجومنا</h2>
+    <div id="counter">0 من 10</div>
+    <div id="starsBox" class="stars-box">
+      <svg class="heart-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon
+          points="50,18 72,14 90,28 88,54 70,76 50,94 30,76 12,54 10,28 28,14"
+          fill="rgba(98, 22, 48, 0.72)"
+          stroke="#f7d06b"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <div id="messageBox" class="message">دوس على أي نجمة وافتحهم كلهم ♥️</div>
+
+    <div id="finaleBox" class="hidden">
+      <div class="finale-title">من بين كل النجوم،<br>اخترتك إنت ❤️</div>
+      <div class="finale-sub">بتحبنى ؟😂</div>
+      <div id="choicesBox" class="choices">
+        <button type="button" class="finish-btn">أكيد</button>
+        <button type="button" class="finish-btn">طبعًا</button>
+      </div>
+    </div>
+    <div id="finalMsg" class="final-heart hidden">كل سنة وإحنا سوا ❤️</div>
+  </section>
+
+  <script>
+    var PASSWORD = "262025";
+    var items = [
+      { x: 50, y: 18, text: "بحبك اوى ويارب طول العمر معايا ♥️" },
+      { x: 72, y: 14, text: "اول مره اتكلمنا مكنتش اعرف انك هتبقى كل حاجه كدا" },
+      { x: 90, y: 28, text: "يارب دايما خناقتنا تخلص واحنا لا" },
+      { x: 88, y: 54, text: "كل السنين واحنا سوا دايما" },
+      { x: 70, y: 76, text: "اول واخر رنه ف يومى" },
+      { x: 50, y: 94, text: "لسه بفرح لما اسمك يظهر على موبايلي" },
+      { x: 30, y: 76, text: "دايما اول حد عايزه اكلمه" },
+      { x: 12, y: 54, text: "تروح وترجعلى بالسلامه مستنياك دايما" },
+      { x: 10, y: 28, text: "قعدالك فيها وبحبك يحمودى ♥️" },
+      { x: 28, y: 14, text: "ولو الزمن رجع تانى هختارك دايما والله ♥️" }
+    ];
+
+    var litCount = 0;
+
+    function cleanPass(v) {
+      return String(v || "")
+        .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
+        .replace(/\s+/g, "");
+    }
+
+    document.getElementById("unlockBtn").onclick = function () {
+      var val = cleanPass(document.getElementById("passInput").value);
+      if (val === PASSWORD) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("skyScreen").style.display = "flex";
+        document.getElementById("errorMsg").textContent = "";
+      } else {
+        document.getElementById("errorMsg").textContent = "الباسورد غلط، اكتب 262025";
+      }
+    };
+
+    var starsBox = document.getElementById("starsBox");
+    for (var i = 0; i < items.length; i++) {
+      (function (item) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-btn";
+        btn.textContent = "★";
+        btn.style.left = item.x + "%";
+        btn.style.top = item.y + "%";
+        btn.onclick = function () {
+          if (btn.className.indexOf("lit") !== -1) return;
+          btn.className += " lit";
+          litCount++;
+          document.getElementById("counter").textContent = litCount + " من 10";
+          document.getElementById("messageBox").textContent = item.text;
+          if (litCount === items.length) {
+            starsBox.className += " all-glow";
+            document.getElementById("finaleBox").style.display = "block";
+          }
+        };
+        starsBox.appendChild(btn);
+      })(items[i]);
+    }
+
+    var finishBtns = document.getElementsByClassName("finish-btn");
+    for (var j = 0; j < finishBtns.length; j++) {
+      finishBtns[j].onclick = function () {
+        document.getElementById("choicesBox").style.display = "none";
+        document.getElementById("finalMsg").style.display = "block";
+      };
+    }
+  </script>
 </body>
 </html>
+    
