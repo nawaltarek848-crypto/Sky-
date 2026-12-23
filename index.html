@@ -1,1 +1,49 @@
-https://codepen.io/editor/Nawal-Tarek/pen/01a2a391-27c9-7b63-9b4d-0ae2deec857a
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a0710;color:#fff;font-family:sans-serif;text-align:center}
+.box{background:#2d0d1b;padding:28px;border-radius:20px;width:90%;max-width:380px}
+input,button{width:100%;padding:12px;margin-top:12px;border-radius:10px;border:0;font-size:16px}
+button{background:#9e1b32;color:#fff;font-weight:bold}
+.hide{display:none}
+.heart{font-size:54px;color:#ff4d6d;margin:10px 0}
+.star{font-size:28px;cursor:pointer;color:#666}
+.on{color:#ffd166}
+</style>
+</head>
+<body>
+<div class="box" id="lock">
+<h2>حمودي</h2>
+<input id="p" type="password" inputmode="numeric" placeholder="الباسورد">
+<button onclick="go()">دخول</button>
+<p id="err"></p>
+</div>
+<div class="box hide" id="app">
+<div class="heart" id="h">♡</div>
+<div id="stars"></div>
+<p id="txt">اختار من 10</p>
+<div id="end" class="hide"><h3>بحبك ❤️</h3></div>
+</div>
+<script>
+function go(){
+  if(p.value.trim()==="262025"){lock.classList.add("hide");app.classList.remove("hide");}
+  else err.textContent="غلط";
+}
+for(let i=1;i<=10;i++){
+  let s=document.createElement("span");
+  s.textContent="★";s.className="star";
+  s.onclick=()=>{
+    [...stars.children].forEach((x,idx)=>x.classList.toggle("on",idx<i));
+    h.textContent="♥";
+    txt.textContent=i+" / 10";
+    if(i===10)end.classList.remove("hide");
+  };
+  stars.appendChild(s);
+}
+</script>
+</body>
+</html>
